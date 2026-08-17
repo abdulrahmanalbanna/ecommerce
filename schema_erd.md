@@ -27,8 +27,8 @@ erDiagram
     }
 
     role_permissions {
-        bigint role_id PK, FK
-        bigint permission_id PK, FK
+        bigint role_id PK "FK"
+        bigint permission_id PK "FK"
     }
 
     users {
@@ -55,7 +55,7 @@ erDiagram
 
     customer_profiles {
         bigint id PK
-        bigint user_id UK, FK
+        bigint user_id FK "UK, FK"
         varchar first_name
         varchar last_name
         date date_of_birth
@@ -94,7 +94,7 @@ erDiagram
         varchar slug UK
         varchar name
         varchar brand
-        text_array tags
+        text tags
         jsonb media
         jsonb specifications
         varchar status
@@ -129,10 +129,10 @@ erDiagram
     %% -------------------------------------------------------------------------
     inventory {
         bigint id PK
-        bigint variant_id UK, FK
+        bigint variant_id FK "UK, FK"
         int quantity_on_hand
         int quantity_reserved
-        int quantity_available GENERATED
+        int quantity_available
         int reorder_point
         boolean allow_backorder
     }
@@ -152,7 +152,7 @@ erDiagram
     %% -------------------------------------------------------------------------
     carts {
         bigint id PK
-        bigint user_id UK, FK
+        bigint user_id FK "UK, FK"
         varchar coupon_code
         timestamptz expires_at
     }
@@ -171,7 +171,7 @@ erDiagram
         bigint id PK
         uuid public_id
         bigint user_id FK
-        order_status_enum status
+        varchar status
         numeric subtotal
         numeric discount_amount
         numeric shipping_amount
@@ -205,8 +205,8 @@ erDiagram
         bigint id PK
         bigint order_id FK
         timestamptz order_placed_at FK
-        order_status_enum from_status
-        order_status_enum to_status
+        varchar from_status
+        varchar to_status
         bigint triggered_by FK
         timestamptz created_at PK
     }
@@ -246,12 +246,12 @@ erDiagram
     payments {
         bigint id PK
         uuid public_id UK
-        bigint order_id FK, UK
+        bigint order_id FK "UK, FK"
         timestamptz order_placed_at FK
         bigint gateway_id FK
         varchar payment_method
         numeric amount
-        payment_status_enum status
+        varchar status
         varchar idempotency_key UK
     }
 
@@ -285,7 +285,7 @@ erDiagram
 
     installment_plans {
         bigint id PK
-        bigint payment_id UK, FK
+        bigint payment_id FK "UK, FK"
         varchar gateway_plan_id
         smallint number_of_installments
         numeric installment_amount
